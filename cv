@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنس العمري | علم النفس السيبراني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04060d;
+  --surface: #080b14;
+  --card: #0d1120;
+  --cyan: #00f5d4;
+  --violet: #7b5ea7;
+  --blue: #2563eb;
+  --pink: #e040fb;
+  --text: #dde3f0;
+  --muted: #5a6480;
+  --border: rgba(0,245,212,0.07);
+  --glow-c: 0 0 60px rgba(0,245,212,0.12);
+  --glow-v: 0 0 60px rgba(123,94,167,0.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;font-size:16px;line-height:1.75;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,212,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,212,0.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(4,6,13,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--cyan);letter-spacing:2px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;transition:color .3s}
+.nav-links a:hover{color:var(--cyan)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;padding:8rem 5% 6rem;gap:5rem;position:relative;z-index:1}
+.hero-orb{position:absolute;top:10%;left:40%;width:600px;height:600px;background:radial-gradient(circle,rgba(123,94,167,0.12) 0%,transparent 70%);pointer-events:none;animation:pulse-orb 6s ease-in-out infinite}
+@keyframes pulse-orb{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:100px;border:1px solid rgba(0,245,212,.3);background:rgba(0,245,212,.06);font-family:'Space Mono',monospace;font-size:.7rem;color:var(--cyan);letter-spacing:2px;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease .1s forwards}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero-name{font-family:'Space Mono',monospace;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:700;line-height:1.1;margin-bottom:.6rem;opacity:0;animation:fadeUp .8s ease .3s forwards}
+.hero-name .gr{background:linear-gradient(135deg,var(--cyan) 0%,var(--violet) 60%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-specialty{font-size:1.05rem;color:var(--muted);margin-bottom:.5rem;opacity:0;animation:fadeUp .8s ease .5s forwards}
+
+.landmark{display:inline-flex;align-items:center;gap:.8rem;background:linear-gradient(135deg,rgba(123,94,167,.2),rgba(224,64,251,.1));border:1px solid rgba(123,94,167,.4);border-radius:12px;padding:.8rem 1.4rem;margin:1.4rem 0 2rem;opacity:0;animation:fadeUp .8s ease .7s forwards}
+.landmark-icon{font-size:1.5rem}
+.landmark-text strong{display:block;font-family:'Space Mono',monospace;font-size:.75rem;color:var(--pink);letter-spacing:1px;margin-bottom:.1rem}
+.landmark-text span{font-size:.82rem;color:#a78bcd}
+
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease .9s forwards}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:600;text-decoration:none;transition:all .3s ease;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),#00b4d8);color:#000;box-shadow:0 0 30px rgba(0,245,212,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,245,212,.45)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.1)}
+.btn-ghost:hover{border-color:var(--violet);color:#c4b5fd;transform:translateY(-2px)}
+
+/* cyber card */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeUp 1s ease .4s forwards}
+.cyber-card{width:340px;background:var(--card);border:1px solid rgba(0,245,212,.12);border-radius:20px;overflow:hidden;box-shadow:var(--glow-c),0 40px 80px rgba(0,0,0,.5);position:relative}
+.cyber-card::after{content:'';position:absolute;top:-100%;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 3s linear infinite;opacity:.5}
+@keyframes scan{to{top:110%}}
+.cc-head{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem}
+.ccd{width:10px;height:10px;border-radius:50%}
+.ccd.r{background:#ff5f57}.ccd.y{background:#febc2e}.ccd.g{background:#28c840}
+.cc-ttl{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);margin-right:auto}
+.network-svg{width:100%;padding:1rem 1.5rem}
+.node-dot{animation:pn 3s ease-in-out infinite}
+@keyframes pn{0%,100%{r:4;opacity:.8}50%{r:6;opacity:1}}
+.edge{stroke-dasharray:4 4;animation:dash 2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.cc-stats{padding:1rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.7rem;border-top:1px solid var(--border)}
+.cc-sv{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;text-align:center}
+.cc-sl{font-size:.65rem;color:var(--muted);letter-spacing:1px;display:block;text-align:center}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* COMMONS */
+section{padding:7rem 5%;position:relative;z-index:1}
+.s-label{display:inline-flex;align-items:center;gap:.5rem;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:.7rem}
+.s-label::before{content:'//';opacity:.5}
+.s-title{font-family:'Space Mono',monospace;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;margin-bottom:3.5rem;line-height:1.25}
+.divider{height:1px;background:linear-gradient(90deg,transparent 0%,rgba(0,245,212,.2) 40%,rgba(123,94,167,.2) 60%,transparent 100%)}
+
+/* EXPERTISE */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.ep{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all .4s ease}
+.ep::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;opacity:0;transition:opacity .3s}
+.ep.p1::before{background:linear-gradient(90deg,var(--cyan),#00b4d8)}
+.ep.p2::before{background:linear-gradient(90deg,var(--violet),var(--pink))}
+.ep.p3::before{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.ep:hover{transform:translateY(-6px);border-color:rgba(0,245,212,.18);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.ep:hover::before{opacity:1}
+.ep-num{font-family:'Space Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:3px;margin-bottom:1rem}
+.ep-icon{font-size:2.2rem;margin-bottom:1rem;display:block;filter:drop-shadow(0 0 12px rgba(0,245,212,.3))}
+.ep-title{font-family:'Space Mono',monospace;font-size:.95rem;font-weight:700;margin-bottom:.8rem;line-height:1.4}
+.ep-title .c{color:var(--cyan)}.ep-title .v{color:#c4b5fd}.ep-title .b{color:#60a5fa}
+.ep-desc{font-size:.87rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{padding:.2rem .7rem;border-radius:100px;font-size:.68rem;font-family:'Space Mono',monospace;border:1px solid}
+.tag.c{border-color:rgba(0,245,212,.25);color:#6ee7d8;background:rgba(0,245,212,.05)}
+.tag.v{border-color:rgba(196,181,253,.25);color:#c4b5fd;background:rgba(123,94,167,.08)}
+.tag.b{border-color:rgba(96,165,250,.25);color:#93c5fd;background:rgba(37,99,235,.08)}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;position:relative}
+.tl::before{content:'';position:absolute;right:199px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--cyan),var(--violet),transparent);opacity:.3}
+.tl-item{display:grid;grid-template-columns:200px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative}
+.tl-item:last-child{border-bottom:none}
+.tl-item::before{content:'';position:absolute;right:192px;top:2.5rem;width:15px;height:15px;border-radius:50%;border:2px solid var(--cyan);background:var(--bg);z-index:1;transition:all .3s;box-shadow:0 0 12px rgba(0,245,212,.4)}
+.tl-item:hover::before{background:var(--cyan);box-shadow:0 0 20px rgba(0,245,212,.8)}
+.tl-meta{text-align:left;padding-top:.2rem}
+.tl-period{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--cyan);letter-spacing:1px;display:block;margin-bottom:.4rem}
+.tl-org{font-size:.82rem;color:var(--muted);line-height:1.5}
+.tl-role{font-family:'Space Mono',monospace;font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.tl-lens{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--violet);background:rgba(123,94,167,.12);border:1px solid rgba(123,94,167,.25);border-radius:100px;padding:.2rem .7rem;margin-bottom:1rem;font-family:'Space Mono',monospace;letter-spacing:1px}
+.tl-pts{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.tl-pts li{font-size:.88rem;color:#8899bb;padding-right:1.4rem;position:relative;line-height:1.7}
+.tl-pts li::before{content:'▸';position:absolute;right:0;color:var(--cyan);opacity:.7}
+
+/* SKILLS */
+.skills-outer{background:var(--surface)}
+.sk-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.sk-gt{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.sk-gt::after{content:'';flex:1;height:1px;background:var(--border)}
+.sk-row{margin-bottom:1.6rem}
+.sk-info{display:flex;justify-content:space-between;margin-bottom:.5rem}
+.sk-nm{font-size:.9rem;font-weight:500}
+.sk-pct{font-family:'Space Mono',monospace;font-size:.78rem;color:var(--cyan)}
+.sk-track{height:4px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden}
+.sk-fill{height:100%;border-radius:100px;animation:grow 1.6s cubic-bezier(.16,1,.3,1) forwards}
+.sk-fill.c{background:linear-gradient(90deg,#00b4d8,var(--cyan))}
+.sk-fill.v{background:linear-gradient(90deg,var(--violet),var(--pink))}
+.sk-fill.b{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+@keyframes grow{from{width:0!important}}
+
+.spec-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2.5rem}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem;transition:all .3s}
+.sc:hover{border-color:rgba(0,245,212,.25);transform:translateY(-2px)}
+.sc-icon{font-size:1.5rem;margin-bottom:.4rem;display:block}
+.sc-title{font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+.sc-sub{font-size:.73rem;color:var(--muted)}
+
+.cert-row{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;transition:all .3s}
+.cert-row:hover{border-color:rgba(0,245,212,.2);transform:translateX(-3px)}
+.cert-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cert-t{font-size:.88rem;font-weight:600}
+.cert-s{font-size:.73rem;color:var(--muted)}
+
+/* EDUCATION */
+.edu-duo{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.edu-block{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.5rem;position:relative;overflow:hidden;transition:all .3s}
+.edu-block::before{content:'';position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;border-radius:50%;pointer-events:none}
+.edu-block.b1::before{background:radial-gradient(circle,rgba(0,245,212,.05),transparent)}
+.edu-block.b2::before{background:radial-gradient(circle,rgba(123,94,167,.08),transparent)}
+.edu-block:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.edu-block.b1:hover{border-color:rgba(0,245,212,.2)}
+.edu-block.b2:hover{border-color:rgba(123,94,167,.3)}
+.edu-year{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:3px;margin-bottom:.8rem}
+.edu-degree{font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+.edu-uni{font-size:.85rem;color:var(--muted);margin-bottom:1.4rem}
+.edu-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 1rem;border-radius:100px;font-family:'Space Mono',monospace;font-size:.73rem;font-weight:700}
+.edu-pill.gpa{background:rgba(0,245,212,.1);border:1px solid rgba(0,245,212,.25);color:var(--cyan)}
+.edu-pill.active{background:rgba(123,94,167,.12);border:1px solid rgba(123,94,167,.3);color:#c4b5fd}
+.pioneer-tag{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.4rem .9rem;border-radius:8px;background:linear-gradient(135deg,rgba(224,64,251,.12),rgba(123,94,167,.1));border:1px solid rgba(224,64,251,.2);font-size:.78rem;color:#e879f9}
+
+/* CTA */
+.cta-section{text-align:center;background:var(--surface);padding:9rem 5%;position:relative;overflow:hidden;z-index:1}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center bottom,rgba(123,94,167,.1),transparent 70%);pointer-events:none}
+.cta-h{font-family:'Space Mono',monospace;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;line-height:1.25;margin-bottom:1rem}
+.cta-h .hl{background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-sub{font-size:1rem;color:var(--muted);max-width:540px;margin:0 auto 3rem}
+.cta-ct{display:inline-grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:520px;margin:0 auto}
+.ct-tile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;text-decoration:none;color:var(--text);transition:all .3s;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.ct-tile:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.ct-tile.email:hover{border-color:rgba(0,245,212,.4);box-shadow:var(--glow-c)}
+.ct-tile.phone:hover{border-color:rgba(123,94,167,.4);box-shadow:var(--glow-v)}
+.ct-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.ct-icon.t{background:rgba(0,245,212,.1)}
+.ct-icon.p{background:rgba(123,94,167,.15)}
+.ct-lbl{font-size:.68rem;color:var(--muted);letter-spacing:2px;font-family:'Space Mono',monospace}
+.ct-val{font-size:.9rem;font-weight:600}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-family:'Space Mono',monospace;font-size:.68rem;border-top:1px solid var(--border);letter-spacing:2px;z-index:1;position:relative}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero-visual{order:-1}
+  .hero-tag,.hero-cta{justify-content:center}
+  .exp-grid{grid-template-columns:1fr}
+  .tl::before{display:none}
+  .tl-item{grid-template-columns:1fr;gap:.5rem}
+  .tl-item::before{display:none}
+  .tl-meta{text-align:right}
+  .sk-layout{grid-template-columns:1fr;gap:3rem}
+  .edu-duo{grid-template-columns:1fr}
+  .cta-ct{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">A.ALAMRI — CYB.PSY</span>
+  <ul class="nav-links">
+    <li><a href="#expertise">التخصص</a></li>
+    <li><a href="#experience">الخبرة</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div>
+    <div class="hero-tag"><span class="dot"></span> متاح للفرص البحثية والمهنية</div>
+    <h1 class="hero-name">أنس<br><span class="gr">العمري</span></h1>
+    <p class="hero-specialty">باحث في علم النفس السيبراني · الرياض، المملكة العربية السعودية</p>
+    <div class="landmark">
+      <span class="landmark-icon">🏆</span>
+      <div class="landmark-text">
+        <strong>PIONEER · الشرق الأوسط</strong>
+        <span>ثاني دفعة في تخصص علم النفس السيبراني على مستوى المنطقة</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:psyanas@hotmail.com" class="btn btn-primary">✉ تواصل معي</a>
+      <a href="tel:+966505951559" class="btn btn-ghost">📞 +966 50 595 1559</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="cyber-card">
+      <div class="cc-head">
+        <span class="ccd r"></span><span class="ccd y"></span><span class="ccd g"></span>
+        <span class="cc-ttl">cyberpsychology_profile.json</span>
+      </div>
+      <svg class="network-svg" viewBox="0 0 280 190" xmlns="http://www.w3.org/2000/svg">
+        <line class="edge" x1="140" y1="95" x2="55" y2="45" stroke="#00f5d4" stroke-opacity=".3"/>
+        <line class="edge" x1="140" y1="95" x2="225" y2="45" stroke="#00f5d4" stroke-opacity=".3"/>
+        <line class="edge" x1="140" y1="95" x2="55" y2="155" stroke="#7b5ea7" stroke-opacity=".4"/>
+        <line class="edge" x1="140" y1="95" x2="225" y2="155" stroke="#7b5ea7" stroke-opacity=".4"/>
+        <line class="edge" x1="140" y1="95" x2="140" y2="18" stroke="#e040fb" stroke-opacity=".25"/>
+        <line class="edge" x1="140" y1="95" x2="28" y2="95" stroke="#2563eb" stroke-opacity=".3"/>
+        <line class="edge" x1="140" y1="95" x2="252" y2="95" stroke="#2563eb" stroke-opacity=".3"/>
+        <line class="edge" x1="55" y1="45" x2="225" y2="45" stroke="#00f5d4" stroke-opacity=".12"/>
+        <line class="edge" x1="55" y1="155" x2="225" y2="155" stroke="#7b5ea7" stroke-opacity=".12"/>
+        <circle cx="55" cy="45" r="5" fill="#00f5d4" opacity=".8" class="node-dot" style="animation-delay:.3s"/>
+        <circle cx="225" cy="45" r="5" fill="#00f5d4" opacity=".8" class="node-dot" style="animation-delay:.7s"/>
+        <circle cx="55" cy="155" r="4" fill="#7b5ea7" opacity=".8" class="node-dot" style="animation-delay:1s"/>
+        <circle cx="225" cy="155" r="4" fill="#7b5ea7" opacity=".8" class="node-dot" style="animation-delay:1.4s"/>
+        <circle cx="140" cy="18" r="4" fill="#e040fb" opacity=".7" class="node-dot" style="animation-delay:.5s"/>
+        <circle cx="28" cy="95" r="3" fill="#2563eb" opacity=".7" class="node-dot" style="animation-delay:1.2s"/>
+        <circle cx="252" cy="95" r="3" fill="#2563eb" opacity=".7" class="node-dot" style="animation-delay:.9s"/>
+        <circle cx="140" cy="95" r="14" fill="none" stroke="#00f5d4" stroke-width="1.5" stroke-opacity=".6"/>
+        <circle cx="140" cy="95" r="8" fill="#00f5d4" opacity=".9"/>
+        <text x="46" y="36" font-family="Space Mono" font-size="8" fill="#00f5d4" opacity=".8" text-anchor="middle">UX</text>
+        <text x="234" y="36" font-family="Space Mono" font-size="8" fill="#00f5d4" opacity=".8" text-anchor="middle">Data</text>
+        <text x="44" y="172" font-family="Space Mono" font-size="7" fill="#c4b5fd" opacity=".8" text-anchor="middle">Human</text>
+        <text x="236" y="172" font-family="Space Mono" font-size="7" fill="#c4b5fd" opacity=".8" text-anchor="middle">Cyber</text>
+        <text x="140" y="11" font-family="Space Mono" font-size="7" fill="#e879f9" opacity=".8" text-anchor="middle">Behavior</text>
+      </svg>
+      <div class="cc-stats">
+        <div><span class="cc-sv">4.63</span><span class="cc-sl">GPA / 5</span></div>
+        <div><span class="cc-sv">#2</span><span class="cc-sl">الشرق الأوسط</span></div>
+        <div><span class="cc-sv">STEP 78</span><span class="cc-sl">English</span></div>
+        <div><span class="cc-sv">2026</span><span class="cc-sl">ماجستير</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="s-label reveal">مجالات التخصص</div>
+  <h2 class="s-title reveal">ثلاثة محاور<br>لعلم النفس السيبراني</h2>
+  <div class="exp-grid">
+    <div class="ep p1 reveal">
+      <div class="ep-num">01 / ANALYSIS</div>
+      <span class="ep-icon">🔬</span>
+      <div class="ep-title">تحليل <span class="c">تفاعلات العملاء</span></div>
+      <p class="ep-desc">دراسة الأنماط السلوكية للمستخدمين في البيئات الرقمية وفهم الدوافع النفسية التي تُحرّك قراراتهم وتشكّل تجربتهم مع المنتجات والخدمات.</p>
+      <div class="tags"><span class="tag c">Behavioral Patterns</span><span class="tag c">User Research</span><span class="tag c">Case Studies</span></div>
+    </div>
+    <div class="ep p2 reveal">
+      <div class="ep-num">02 / DATA</div>
+      <span class="ep-icon">📊</span>
+      <div class="ep-title">تحليل <span class="v">البيانات</span> النفسية</div>
+      <p class="ep-desc">توظيف الأدوات الكمية والنوعية لاستخلاص رؤى من بيانات السلوك الرقمي، وتحويلها إلى قرارات قابلة للتطبيق في السياقات المؤسسية.</p>
+      <div class="tags"><span class="tag v">Quantitative Analysis</span><span class="tag v">Excel</span><span class="tag v">Data Insight</span></div>
+    </div>
+    <div class="ep p3 reveal">
+      <div class="ep-num">03 / DESIGN</div>
+      <span class="ep-icon">🖥️</span>
+      <div class="ep-title">تصميم <span class="b">واجهة المستخدم</span></div>
+      <p class="ep-desc">تطبيق مبادئ علم النفس المعرفي في تصميم تجارب رقمية تراعي احتياجات المستخدم، تُقلّل الحمل المعرفي، وتُعزز الرضا والاستخدام المتكرر.</p>
+      <div class="tags"><span class="tag b">UX Psychology</span><span class="tag b">Cognitive Load</span><span class="tag b">Human-Centered</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="s-label reveal">المسيرة المهنية</div>
+  <h2 class="s-title reveal">الخبرة العملية</h2>
+  <div class="tl">
+
+    <div class="tl-item reveal">
+      <div class="tl-meta">
+        <span class="tl-period">ديس 2025 — الآن</span>
+        <div class="tl-org">شركة انتشار<br>المركز الوطني للنخيل والتمور · الرياض</div>
+      </div>
+      <div>
+        <div class="tl-role">ممثل خدمة العملاء الهاتفية</div>
+        <span class="tl-lens">🔬 العدسة السيبرانفسية: تحليل أنماط التفاعل وسلوك المستفيدين</span>
+        <ul class="tl-pts">
+          <li>رصد أنماط استفسارات العملاء وتصنيف الدوافع السلوكية وراء تكرار الشكاوى</li>
+          <li>توثيق بيانات التفاعل وتحليلها لاستخلاص رؤى تحسين الخدمة</li>
+          <li>تطبيق مهارات التواصل النفسي في إدارة مواقف الضغط العاطفي</li>
+          <li>الحفاظ على أعلى معايير السرية والأخلاقيات المهنية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-meta">
+        <span class="tl-period">سبت 2024 — نوف 2025</span>
+        <div class="tl-org">مكتبة جرير · الرياض</div>
+      </div>
+      <div>
+        <div class="tl-role">موظف مبيعات — المنتجات التقنية</div>
+        <span class="tl-lens">🔬 العدسة السيبرانفسية: نفسية قرار الشراء الرقمي</span>
+        <ul class="tl-pts">
+          <li>دراسة سلوك المستهلك في اختيار الأجهزة التقنية والعوامل النفسية المؤثرة</li>
+          <li>بناء علاقات ثقة مع العملاء عبر قراءة احتياجاتهم النفسية والوظيفية</li>
+          <li>إدارة البيانات وتحقيق أهداف الأداء في بيئة تنافسية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-meta">
+        <span class="tl-period">مارس — يونيو 2023</span>
+        <div class="tl-org">جامعة الإمام محمد بن سعود<br>وحدة الرعاية النفسية · الرياض</div>
+      </div>
+      <div>
+        <div class="tl-role">متخصص مساعد — تدريب سريري</div>
+        <span class="tl-lens">🔬 العدسة السيبرانفسية: دراسة الحالة والتشخيص المنهجي</span>
+        <ul class="tl-pts">
+          <li>إجراء دراسات حالة شاملة وتحليل البيانات النفسية للمراجعين</li>
+          <li>العمل ضمن فريق متخصص في تقديم تقييمات نفسية منهجية</li>
+          <li>التدريب على تطبيق المعايير الأخلاقية في البيئات السريرية</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section class="skills-outer" id="skills">
+  <div class="s-label reveal">الكفاءات</div>
+  <h2 class="s-title reveal">المهارات والأدوات</h2>
+  <div class="sk-layout">
+    <div>
+      <div class="sk-gt reveal">التخصصات التقنية</div>
+      <div class="sk-row reveal">
+        <div class="sk-info"><span class="sk-nm">🧠 تحليل السلوك الرقمي</span><span class="sk-pct">92%</span></div>
+        <div class="sk-track"><div class="sk-fill c" style="width:92%"></div></div>
+      </div>
+      <div class="sk-row reveal">
+        <div class="sk-info"><span class="sk-nm">🖥️ مبادئ تصميم UX/UI</span><span class="sk-pct">85%</span></div>
+        <div class="sk-track"><div class="sk-fill v" style="width:85%"></div></div>
+      </div>
+      <div class="sk-row reveal">
+        <div class="sk-info"><span class="sk-nm">📊 تحليل البيانات (Excel)</span><span class="sk-pct">82%</span></div>
+        <div class="sk-track"><div class="sk-fill b" style="width:82%"></div></div>
+      </div>
+      <div class="sk-row reveal">
+        <div class="sk-info"><span class="sk-nm">📝 الكتابة والتقييم السريري</span><span class="sk-pct">88%</span></div>
+        <div class="sk-track"><div class="sk-fill c" style="width:88%"></div></div>
+      </div>
+      <div class="sk-row reveal">
+        <div class="sk-info"><span class="sk-nm">🌐 اللغة الإنجليزية (STEP 78)</span><span class="sk-pct">80%</span></div>
+        <div class="sk-track"><div class="sk-fill v" style="width:80%"></div></div>
+      </div>
+      <div class="sk-row reveal">
+        <div class="sk-info"><span class="sk-nm">🗣️ التواصل والإقناع</span><span class="sk-pct">95%</span></div>
+        <div class="sk-track"><div class="sk-fill b" style="width:95%"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sk-gt reveal">محاور التخصص</div>
+      <div class="spec-chips reveal">
+        <div class="sc"><span class="sc-icon">🔍</span><div class="sc-title">User Research</div><div class="sc-sub">البحث في سلوك المستخدم</div></div>
+        <div class="sc"><span class="sc-icon">📈</span><div class="sc-title">Data Insight</div><div class="sc-sub">استخلاص رؤى من البيانات</div></div>
+        <div class="sc"><span class="sc-icon">🧩</span><div class="sc-title">Cognitive UX</div><div class="sc-sub">تصميم قائم على المعرفة</div></div>
+        <div class="sc"><span class="sc-icon">💬</span><div class="sc-title">Interaction Analysis</div><div class="sc-sub">تحليل التفاعلات الرقمية</div></div>
+      </div>
+      <div class="sk-gt reveal">الشهادات</div>
+      <div class="reveal">
+        <div class="cert-row"><div class="cert-ic" style="background:rgba(0,245,212,.1)">📊</div><div><div class="cert-t">Microsoft Excel</div><div class="cert-s">جامعة الإمام · 2023</div></div></div>
+        <div class="cert-row"><div class="cert-ic" style="background:rgba(123,94,167,.12)">🚀</div><div><div class="cert-t">معسكر التوظيف</div><div class="cert-s">مؤسسة مسك · 2021</div></div></div>
+        <div class="cert-row"><div class="cert-ic" style="background:rgba(37,99,235,.1)">🗣️</div><div><div class="cert-t">دورة الإنجليزية</div><div class="cert-s">English Plus Academy · 2019</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section>
+  <div class="s-label reveal">الخلفية الأكاديمية</div>
+  <h2 class="s-title reveal">التعليم</h2>
+  <div class="edu-duo">
+    <div class="edu-block b1 reveal">
+      <div class="edu-year">2019 — 2023</div>
+      <div class="edu-degree">بكالوريوس<br>علم النفس</div>
+      <div class="edu-uni">جامعة الإمام محمد بن سعود الإسلامية · الرياض</div>
+      <span class="edu-pill gpa">⭐ المعدل 4.63 / 5 — مرتبة الشرف الثانية</span>
+    </div>
+    <div class="edu-block b2 reveal">
+      <div class="edu-year">2024 — 2026</div>
+      <div class="edu-degree">ماجستير<br>علم النفس السيبراني</div>
+      <div class="edu-uni">جامعة الإمام محمد بن سعود الإسلامية · الرياض</div>
+      <span class="edu-pill active">🔬 جاري الدراسة — متوقع 2026</span>
+      <div class="pioneer-tag">🏆 ثاني دفعة في الشرق الأوسط</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="s-label reveal" style="justify-content:center;">التواصل المباشر</div>
+  <h2 class="cta-h reveal">هل تبحث عن<br><span class="hl">خبير نفس سيبراني؟</span></h2>
+  <p class="cta-sub reveal">أنا مفتوح لفرص البحث والتعاون في مجالات تحليل السلوك الرقمي وتجربة المستخدم وتحليل البيانات.</p>
+  <div class="cta-ct reveal">
+    <a href="mailto:psyanas@hotmail.com" class="ct-tile email">
+      <div class="ct-icon t">✉️</div>
+      <span class="ct-lbl">EMAIL</span>
+      <span class="ct-val">psyanas@hotmail.com</span>
+    </a>
+<a href= <a href= <a href="tel:+966505951559    <a href="tel:+966505951559" class="ct-tile phone">
+      <div class="ct-icon p">📞</div>
+      <span class="ct-lbl">PHONE</span>
+      <span class="ct-val">+966 50 595 1559</span>
+    </a>
+  </div>
+</section>
+
+<footer>© 2025 · ANAS AL-AMRI · CYBERPSYCHOLOGY · RIYADH, KSA</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = [...document.querySelectorAll('.reveal')].indexOf(e.target);
+      setTimeout(() => e.target.classList.add('visible'), (i % 4) * 100);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
